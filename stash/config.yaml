@@ -46,9 +46,9 @@ proxy-groups:
   - name: "🏃 Apple Fitness"
     type: select
     proxies:
+      - "🇺🇲 Auto-US"
       - "🇭🇰 Auto-HK"
       - "🇸🇬 Auto-SG"
-      - "🇺🇲 Auto-US"
       - "🇯🇵 Auto-JP"
       - "🇨🇳 Auto-TW"
       - "DIRECT"
@@ -409,6 +409,12 @@ rules:
   - "RULE-SET,BanProgramAD,🛑 Advertising"
   - "RULE-SET,BanEasyList,🛑 Advertising"
   - "RULE-SET,BanEasyListChina,🛑 Advertising"
+  - "DOMAIN-SUFFIX,apple.news,🇺🇲 Auto-US"
+  - "DOMAIN-SUFFIX,news.apple.com,🇺🇲 Auto-US"
+  - "DOMAIN,news-client.apple.com,🇺🇲 Auto-US"
+  - "DOMAIN,news-edge.apple.com,🇺🇲 Auto-US"
+  - "DOMAIN,news-assets.apple.com,🇺🇲 Auto-US"
+  - "DOMAIN,news-events.apple.com,🇺🇲 Auto-US"
   - "RULE-SET,AppleIntelligence,💬 Intelligence"
   - "RULE-SET,AI,💬 Intelligence"
   - "RULE-SET,Telegram,🚀 Global"
