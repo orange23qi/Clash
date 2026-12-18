@@ -1,0 +1,14 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "proxy-subscription-query"
+description = "Subscription URL containing a private access parameter"
+regex = '''(?i)https?://[^\s"'<>]+[?&](?:token|access_token|authkey|apikey|api_key|subkey)=([a-z0-9._~%+/-]{8,})'''
+secretGroup = 1
+
+[[rules]]
+id = "proxy-node-uri"
+description = "Proxy URI containing node credentials"
+regex = '''(?i)(?:vmess|vless|trojan|ss|ssr|hysteria2|hy2|tuic)://([a-z0-9_+%./:=-]{12,})'''
+secretGroup = 1

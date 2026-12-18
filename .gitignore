@@ -3,3 +3,9 @@
 .gemini-validator/
 .omx/
 cloudflare/
+.agy-staff/
+.local/
+.env
+.env.*
+*.pem
+*.key

@@ -29,7 +29,7 @@ ipv6: false
 # memconservative：专为内存受限(小内存)设备优化的加载器(默认值)
 # geodata-loader: memconservative
 
-external-controller: 0.0.0.0:9090 
+external-controller: 127.0.0.1:9090
 # secret: "123456"
 external-ui: /data/adb/box/clash/dashboard
 # tcp-concurrent: false

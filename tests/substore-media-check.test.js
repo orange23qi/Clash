@@ -1,5 +1,5 @@
 const vm=require('vm'),fs=require('fs'),assert=require('assert');
-const ctx={$arguments:{cache:true},$substore:{},ProxyUtils:{produce:p=>p},scriptResourceCache:{get:()=>({ytp:true,ytpRegion:'HK',nf:true})}};vm.createContext(ctx);vm.runInContext(fs.readFileSync('scripts/substore-media-check.js','utf8'),ctx);
+const ctx={$arguments:{cache:true},$substore:{},ProxyUtils:{produce:p=>p},scriptResourceCache:{get:()=>({ytp:true,ytpRegion:'HK',nf:true})}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(require('path').join(__dirname, '../scripts/substore-media-check.js'),'utf8'),ctx);
 const page=(text,region='HK')=>'"INNERTUBE_CONTEXT_GL":"'+region+'"; var ytInitialData = '+JSON.stringify({offer:{text,escaped:'braces } and "quotes"'}})+'; irrelevant shared captcha scripts';
 assert(ctx.classifyYouTube({status:200,body:page('ad-free videos')}).ok);
 assert(!ctx.classifyYouTube({status:200,body:page('ad-free Premium is not available in your country')}).ok);

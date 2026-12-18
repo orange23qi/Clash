@@ -34,5 +34,5 @@ DisneyPlus 规则、组及 Stash 提供器已注释。
 
 ```sh
 node --check scripts/substore-media-check.js
-node scripts/substore-media-check.test.js
+node tests/substore-media-check.test.js
 ```

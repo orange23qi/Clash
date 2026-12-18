@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+scanner="$(git rev-parse --git-path tools/gitleaks)"
+if [ ! -x "$scanner" ]; then
+  scanner=$(command -v gitleaks) || {
+    echo '缺少 Gitleaks，请按 README 安装后再提交。' >&2
+    exit 1
+  }
+fi
+exec "$scanner" git --pre-commit --staged --redact --no-banner .
