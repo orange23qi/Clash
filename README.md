@@ -27,6 +27,8 @@ Stash、Shadowrocket 和 Android 的公开分流模板。订阅地址只填在�
 在仓库根目录运行测试。
 
 ```sh
+python3 tests/shadowrocket-version.py
+ruby tests/routing.rb
 node --check scripts/substore-media-check.js
 node tests/substore-media-check.test.js
 git diff --check
@@ -47,11 +49,15 @@ git hook run pre-commit
 
 ### 小火箭如何核对版本
 
-在首页下拉进入「代理分组」，查看「📌 配置版本」后的数字，与[最新版本号](https://raw.githubusercontent.com/orange23qi/Clash/refs/heads/main/shadowrocket/version.txt) 比对。也可以从「配置」进入当前配置的 ⓘ →「代理分组」。版本分组只显示主配置版本，没有分流规则引用它。远程规则集可能单独缓存。
+在首页下拉进入「代理分组」，查看「📌 配置版本」后的数字，与[最新版本号](https://raw.githubusercontent.com/orange23qi/Clash/refs/heads/main/shadowrocket/version.txt) 比对。也可以从「配置」进入当前配置的 ⓘ →「代理分组」。版本分组显示主配置和本仓库所引用规则的发布版本。它不参与分流，也不代表手机已刷新所有远程缓存。
 
 版本不一致或没有版本分组时，打开「配置」，点击 `rule.conf`，选择「更新配置」，再确认正在使用它。首次导入请使用[完整版地址](https://raw.githubusercontent.com/orange23qi/Clash/refs/heads/main/shadowrocket/rule.conf)。更新远程配置会覆盖本地编辑。
 
-发布时同步修改首行、版本分组和 `shadowrocket/version.txt`，格式为「年.月.日.当日修订号」。运行 `ruby tests/routing.rb` 检查版本、规则顺序和直连范围。
+### 小火箭自动版本号
+
+启用本仓库的提交钩子后，修改 `shadowrocket/rule.conf` 或它直接引用的本仓库规则集时，提交前会同步更新首行、版本分组和 `shadowrocket/version.txt`。按北京时间编号，同一天每次提交加一，跨天从 1 开始。一次提交改多份规则只更新一次。只改 iTools、其他客户端、未引用的规则或文档时不更新。第三方规则源自行变化不触发本仓库发布。
+
+直接在 GitHub 修改 main 时，工作流会为漏更新的推送补交版本号。已由本地钩子更新的版本不会再次增加。通过工具直接发布暂存区时，先运行 `git hook run pre-commit`，再读取暂存区和生成文件树，确保规则与版本同时上线。
 
 [Amazon.list](ruleset/Amazon.list) 保留亚马逊站点、已知视频分发和登录服务。其他共享 AWS 域名及与代理兜底重叠的网段由 [AWSDirect.list](ruleset/AWSDirect.list) 在游戏、媒体、Apple 等规则之后处理。IP 规则使用 `no-resolve`，不会为匹配网段主动做 DNS 查询。此前命中的 WhatsApp 网段保持原策略。此调整不按端口识别 BT，也不保证所有 BT 或所有 AWS 地址直连。
 

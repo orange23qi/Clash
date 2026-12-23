@@ -7,4 +7,7 @@ if [ ! -x "$scanner" ]; then
     exit 1
   }
 fi
+if git rev-parse --verify -q HEAD >/dev/null; then
+  python3 scripts/shadowrocket-version.py
+fi
 exec "$scanner" git --pre-commit --staged --redact --no-banner .

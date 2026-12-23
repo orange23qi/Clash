@@ -1,0 +1,30 @@
+name: Shadowrocket version
+on:
+  push:
+    branches: [main]
+    paths:
+      - shadowrocket/rule.conf
+      - shadowrocket/version.txt
+      - ruleset/**
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - name: Update unversioned releases
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -eu
+          python3 scripts/shadowrocket-version.py "$BEFORE"
+          if git diff --cached --quiet; then exit 0; fi
+          ruby tests/routing.rb
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Sync Shadowrocket $(cat shadowrocket/version.txt)"
+          git push origin HEAD:main
