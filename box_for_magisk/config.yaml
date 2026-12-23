@@ -840,6 +840,29 @@ rules:
   - DOMAIN-SUFFIX,googleapis.com,Google
   # GoogleOneVPN END
   - RULE-SET,ProxyMedia,GlobalMedia
+  # Keep media and login policies ahead of shared AWS infrastructure.
+  - DOMAIN-KEYWORD,cognito-idp.,Global
+  - DOMAIN-KEYWORD,cognito-identity.,Global
+  - DOMAIN-KEYWORD,gamelift.,Global
+  - DOMAIN-SUFFIX,amazonaws.com,DIRECT
+  - DOMAIN-SUFFIX,amazonaws.co.uk,DIRECT
+  - DOMAIN-SUFFIX,cloudfront.net,DIRECT
+  - DOMAIN-SUFFIX,elasticbeanstalk.com,DIRECT
+  - DOMAIN-SUFFIX,amplifyapp.com,DIRECT
+  - IP-CIDR,13.32.0.0/15,DIRECT,no-resolve
+  - IP-CIDR,13.35.0.0/17,DIRECT,no-resolve
+  - IP-CIDR,18.184.0.0/15,DIRECT,no-resolve
+  - IP-CIDR,18.208.0.0/13,DIRECT,no-resolve
+  - IP-CIDR,18.232.0.0/14,DIRECT,no-resolve
+  - IP-CIDR,52.200.0.0/13,DIRECT,no-resolve
+  - IP-CIDR,52.58.0.0/15,DIRECT,no-resolve
+  - IP-CIDR,52.74.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,52.77.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,52.84.0.0/15,DIRECT,no-resolve
+  - IP-CIDR,54.156.0.0/14,DIRECT,no-resolve
+  - IP-CIDR,54.226.0.0/15,DIRECT,no-resolve
+  - IP-CIDR,54.230.156.0/22,DIRECT,no-resolve
+  - IP-CIDR,54.93.0.0/16,DIRECT,no-resolve
   - RULE-SET,ProxyGFWlist,Global
   - RULE-SET,ChinaIp,Mainland
   - RULE-SET,ChinaDomain,Mainland

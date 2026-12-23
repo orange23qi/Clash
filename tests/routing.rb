@@ -45,9 +45,9 @@ check(matches(lines("ruleset/Nintendo.list"), "accounts.nintendo.com"), "Missing
 end
 %w[shadowrocket/rule.conf shadowrocket/local_rule.conf stash/rule.ini].each do |file|
   rules = lines(file)
-  order = %w[LocalAreaNetwork.list BanEasyListChina.list Direct.list Apple-AI.list AI.list Amazon.list YouTube.list Netflix.list Nintendo.list Steam.list AppleTV.list Apple.list ProxyGFWlist.list ChinaDomain.list]
+  order = %w[LocalAreaNetwork.list BanEasyListChina.list Direct.list Apple-AI.list AI.list Amazon.list YouTube.list Netflix.list Nintendo.list Steam.list AppleTV.list Apple.list AWSDirect.list ProxyGFWlist.list ChinaDomain.list]
   indices = order.map { |name| rules.index { |r| r.include?("/" + name) } || abort("Missing #{name} in #{file}") }
-  check(indices == indices.sort && [0,2].all? { |i| rules[indices[i]].include?("DIRECT") }, file)
+  check(indices == indices.sort && [0,2,order.index("AWSDirect.list")].all? { |i| rules[indices[i]].include?("DIRECT") }, file)
 end
 check(lines("shadowrocket/local_rule.conf").grep(/^FINAL,/) == ["FINAL,DIRECT"], "Fallback")
 Dir["{stash,shadowrocket,box_for_magisk,ruleset}/*"].each do |file|
@@ -55,4 +55,42 @@ Dir["{stash,shadowrocket,box_for_magisk,ruleset}/*"].each do |file|
   check(!File.read(file).match?(/pokemon|niantic|pokedex|ptcgp|app-41283|cdn-dena|DOMAIN-KEYWORD,(?:googleapis|g-tun)/i), file)
   File.read(file).scan(%r{orange23qi/Clash/(?:refs/heads/)?main/(ruleset/[\w.-]+)}) { |path| check(File.file?(path.first), path.first) }
 end
+require "ipaddr"
+amazon = lines("ruleset/Amazon.list")
+aws = lines("ruleset/AWSDirect.list")
+check(amazon.none? { |r| r.start_with?("PROCESS-NAME,") }, "Process rule in shared iOS list")
+check(amazon.none? { |x| x.start_with?("IP-") }, "Amazon IP hijack")
+check(aws.uniq == aws && aws.grep(/^IP-/).all? { |x| x.end_with?(",no-resolve") }, "AWS CIDR flags")
+networks = aws.grep(/^IP-CIDR,/).map { |r| IPAddr.new(r.split(",")[1]) }
+check(networks.any? { |n| n.include?("54.156.1.2") }, "Missing AWS peer network")
+check(networks.none? { |n| n.include?("18.194.1.2") }, "WhatsApp exception")
+def amazon_match(rules, host)
+  matches(rules.grep(/^DOMAIN(?:-SUFFIX)?,/), host) ||
+    rules.grep(/^DOMAIN-KEYWORD,/).any? { |r| host.include?(r.split(",")[1]) }
+end
+%w[example.cloudfront.net assets.s3.amazonaws.com ec2.us-west-2.amazonaws.com
+   example.elasticbeanstalk.com site.amplifyapp.com].each do |host|
+  check(!amazon_match(amazon, host) && matches(aws, host), "AWS override #{host}")
+end
+%w[www.amazon.co.jp www.primevideo.com atv-ps.amazon.com video.aiv-cdn.net
+   d1v5ir2lpwr8os.cloudfront.net cognito-idp.us-west-2.amazonaws.com
+   gamelift.ap-northeast-1.amazonaws.com disney.execute-api.us-east-1.amazonaws.com].each do |host|
+  check(amazon_match(amazon, host), "Missing Amazon service #{host}")
+end
+versions = %w[shadowrocket/rule.conf shadowrocket/local_rule.conf].map do |file|
+  File.open(file, &:readline)[/\A# Version: (\d{4}\.\d{2}\.\d{2}\.\d+) /, 1]
+end
+check(versions.first && versions.uniq.one?, "Shadowrocket version mismatch")
+%w[shadowrocket/rule.conf shadowrocket/local_rule.conf stash/config.yaml stash/rule.ini].each do |file|
+  %w[Amazon AWSDirect].each do |name|
+    check(File.read(file).include?("orange23qi/Clash/refs/heads/main/ruleset/#{name}.list"), file)
+  end
+end
+stash = YAML.load_file("stash/config.yaml").fetch("rules")
+i = stash.index("RULE-SET,AWSDirect,DIRECT")
+check(stash[i-1] == "RULE-SET,Apple,🍎 Apple" && stash[i+1].start_with?("RULE-SET,ProxyGFWlist,"), "Stash AWS order")
+box = YAML.load_file("box_for_magisk/config.yaml").fetch("rules")
+i = box.index("RULE-SET,ProxyGFWlist,Global")
+inline = aws.map { |r| r.sub(/(,no-resolve)?\z/) { ",DIRECT" + $1.to_s } }
+check(box[i-inline.size, inline.size] == inline && box.index("RULE-SET,ProxyMedia,GlobalMedia") < i-inline.size, "Android AWS order")
 puts "Routing checks passed"

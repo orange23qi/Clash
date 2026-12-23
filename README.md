@@ -46,3 +46,9 @@ git hook run pre-commit
 [Direct.list](ruleset/Direct.list) 用于国内下载节点、国内站点和指定公共网页，排在广告过滤之后、服务分组之前。仅添加确定可直连的域名。不要把共享 CDN、Apple Intelligence 或游戏账号域名整体加入直连。Android 模板内联同一份规则。任天堂服务使用仓库维护的 [Nintendo.list](ruleset/Nintendo.list)，仅匹配域名。
 
 小火箭简化版的未匹配流量默认直连。更新时请重新下载配置和规则集，单独刷新规则集无法更新兜底策略。运行 `ruby tests/routing.rb` 检查规则顺序、引用和直连范围。
+
+小火箭两份主配置首行的 `Version` 采用「年.月.日.当日修订号」，同批发布使用同一版本。更新后在当前配置的纯文本中检查首行，再确认已加载 `Amazon.list` 和 `AWSDirect.list`。版本号只标记主配置，远程列表可能单独缓存。
+
+[Amazon.list](ruleset/Amazon.list) 保留亚马逊站点、已知视频分发和登录服务。其他共享 AWS 域名及与代理兜底重叠的网段由 [AWSDirect.list](ruleset/AWSDirect.list) 在游戏、媒体、Apple 等规则之后处理。IP 规则使用 `no-resolve`，不会为匹配网段主动做 DNS 查询。此前命中的 WhatsApp 网段保持原策略。此调整不按端口识别 BT，也不保证所有 BT 或所有 AWS 地址直连。
+
+为保持媒体与账号的原出口，保留了 Disney+ 在美东的 API Gateway 后缀、新加坡 S3 共用主机和已知媒体 CDN 等例外，访问这些共享端点的其他应用也可能走代理。Amazon 组中的 Cognito 与 GameLift 延续此前路由。Android 模板沿用 ProxyMedia 和 Global。iOS 共享列表仅用域名匹配，转换配置单独保留 Prime Video 的 Android 进程名。

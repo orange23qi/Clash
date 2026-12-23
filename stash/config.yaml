@@ -247,10 +247,15 @@ rule-providers:
     format: text
     url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PayPal/PayPal.list"
     interval: 86400
+  AWSDirect:
+    behavior: classical
+    format: text
+    url: "https://raw.githubusercontent.com/orange23qi/Clash/refs/heads/main/ruleset/AWSDirect.list"
+    interval: 86400
   Amazon:
     behavior: classical
     format: text
-    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Amazon/Amazon.list"
+    url: "https://raw.githubusercontent.com/orange23qi/Clash/refs/heads/main/ruleset/Amazon.list"
     interval: 86400
   YouTube:
     behavior: classical
@@ -435,6 +440,7 @@ rules:
   - "RULE-SET,MyAppleTV,📺 Apple TV"
   - "RULE-SET,AppleTV,📺 Apple TV"
   - "RULE-SET,Apple,🍎 Apple"
+  - "RULE-SET,AWSDirect,DIRECT"
   - "RULE-SET,ProxyGFWlist,🚀 Global"
   - "RULE-SET,ChinaMedia,🎯 Mainland"
   - "RULE-SET,ChinaDomain,🎯 Mainland"
