@@ -1,6 +1,5 @@
 DOMAIN-SUFFIX,cloud.cupronickel.goog
-DOMAIN-KEYWORD,googleapis
-DOMAIN-KEYWORD,g-tun
+DOMAIN-SUFFIX,googleapis.com
 DOMAIN-SUFFIX,1e100.net
 DOMAIN,mtalk.google.com
 DOMAIN,alt1-mtalk.google.com

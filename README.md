@@ -40,3 +40,9 @@ git hook run pre-commit
 ```
 
 本地钩子检查暂存内容。GitHub 工作流会在推送、拉取请求和手动触发时扫描提交历史和检出文件。扫描不能取代人工检查，尤其要留意个人域名和内网地址。
+
+## 分流例外
+
+[Direct.list](ruleset/Direct.list) 用于国内下载节点、国内站点和指定公共网页，排在广告过滤之后、服务分组之前。仅添加确定可直连的域名。不要把共享 CDN、Apple Intelligence 或游戏账号域名整体加入直连。Android 模板内联同一份规则。任天堂服务使用仓库维护的 [Nintendo.list](ruleset/Nintendo.list)，仅匹配域名。
+
+小火箭简化版的未匹配流量默认直连。更新时请重新下载配置和规则集，单独刷新规则集无法更新兜底策略。运行 `ruby tests/routing.rb` 检查规则顺序、引用和直连范围。

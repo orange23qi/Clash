@@ -769,7 +769,7 @@ rules:
   ## final
   # - MATCH,PROXY
 
-  - RULE-SET,LocalAreaNetwork,Mainland
+  - RULE-SET,LocalAreaNetwork,DIRECT
   - RULE-SET,UnBan,Mainland
   - RULE-SET,BanAD,Advertising
   - RULE-SET,BanProgramAD,Advertising
@@ -778,6 +778,36 @@ rules:
   - RULE-SET,BanEasyPrivacy,Advertising
   - RULE-SET,BanProgramAD,BanProgramAD
   # - RULE-SET,whitelist,Mainland,https://raw.githubusercontent.com/monlor/openclash-rules/master/whitelist.ini
+  # ruleset/Direct.list (inline for YAML-only clients)
+  - DOMAIN-SUFFIX,cdn-ali.content.steamchina.com,DIRECT
+  - DOMAIN-SUFFIX,cdn-qc.content.steamchina.com,DIRECT
+  - DOMAIN-SUFFIX,cdn-ws.content.steamchina.com,DIRECT
+  - DOMAIN-SUFFIX,dl.steam.clngaa.com,DIRECT
+  - DOMAIN-SUFFIX,dl.steam.ksyna.com,DIRECT
+  - DOMAIN-SUFFIX,st.dl.bscstorage.net,DIRECT
+  - DOMAIN-SUFFIX,st.dl.eccdnx.com,DIRECT
+  - DOMAIN-SUFFIX,st.dl.pinyuncloud.com,DIRECT
+  - DOMAIN,steampipe.steamcontent.tnkjmec.com,DIRECT
+  - DOMAIN-SUFFIX,wmsjsteam.com,DIRECT
+  - DOMAIN,csgo.wmsj.cn,DIRECT
+  - DOMAIN,dota2.wmsj.cn,DIRECT
+  - DOMAIN-SUFFIX,amazon.cn,DIRECT
+  - DOMAIN-SUFFIX,amazonaws.com.cn,DIRECT
+  - DOMAIN-SUFFIX,amazonaws-china.com,DIRECT
+  - DOMAIN-SUFFIX,sony.com.cn,DIRECT
+  - DOMAIN-SUFFIX,sony.cn,DIRECT
+  - DOMAIN-SUFFIX,sonystyle.com.cn,DIRECT
+  - DOMAIN-SUFFIX,nintendoswitch.cn,DIRECT
+  - DOMAIN-SUFFIX,nintendoswitch.com.cn,DIRECT
+  - DOMAIN-SUFFIX,paypal.com.cn,DIRECT
+  - DOMAIN-SUFFIX,googleapis.cn,DIRECT
+  - DOMAIN,upos-hz-mirrorakam.akamaized.net,DIRECT
+  - DOMAIN,microsoft.com,DIRECT
+  - DOMAIN,www.microsoft.com,DIRECT
+  - DOMAIN,download.microsoft.com,DIRECT
+  - DOMAIN,bing.com,DIRECT
+  - DOMAIN,cn.bing.com,DIRECT
+  - DOMAIN,www.bing.com,DIRECT
   - DOMAIN-SUFFIX,synology.com,Mainland
   - DOMAIN-SUFFIX,plex.tv,Mainland
   - RULE-SET,OpenAi,OpenAI
@@ -805,13 +835,9 @@ rules:
   - RULE-SET,Sony,Game
   - RULE-SET,Steam,Game
   - RULE-SET,Nintendo,Game
-  # PokemonGO
-  - DOMAIN-SUFFIX,nianticstatic.com,Game
-  - DOMAIN-SUFFIX,nianticlabs.com,Game
   # GoogleOneVPN
   - DOMAIN-SUFFIX,cloud.cupronickel.goog,Google
-  - DOMAIN-KEYWORD,googleapis,Google
-  - DOMAIN-KEYWORD,g-tun,Google
+  - DOMAIN-SUFFIX,googleapis.com,Google
   # GoogleOneVPN END
   - RULE-SET,ProxyMedia,GlobalMedia
   - RULE-SET,ProxyGFWlist,Global
