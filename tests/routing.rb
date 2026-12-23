@@ -43,13 +43,15 @@ check(matches(lines("ruleset/Nintendo.list"), "accounts.nintendo.com"), "Missing
           rules.index("RULE-SET,Direct,DIRECT") < rules.index("RULE-SET,AppleIntelligence,💬 Intelligence"), file)
   end
 end
-%w[shadowrocket/rule.conf shadowrocket/local_rule.conf stash/rule.ini].each do |file|
+%w[shadowrocket/rule.conf stash/rule.ini].each do |file|
   rules = lines(file)
   order = %w[LocalAreaNetwork.list BanEasyListChina.list Direct.list Apple-AI.list AI.list Amazon.list YouTube.list Netflix.list Nintendo.list Steam.list AppleTV.list Apple.list AWSDirect.list ProxyGFWlist.list ChinaDomain.list]
   indices = order.map { |name| rules.index { |r| r.include?("/" + name) } || abort("Missing #{name} in #{file}") }
   check(indices == indices.sort && [0,2,order.index("AWSDirect.list")].all? { |i| rules[indices[i]].include?("DIRECT") }, file)
 end
-check(lines("shadowrocket/local_rule.conf").grep(/^FINAL,/) == ["FINAL,DIRECT"], "Fallback")
+profile = lines("shadowrocket/rule.conf")
+check(profile.grep(/^FINAL,/) == ["FINAL,🐟 Final"], "Fallback")
+check(profile.grep(/^🐟 Final = select,DIRECT,.*policy-select-name=DIRECT$/).one?, "Default must be DIRECT")
 Dir["{stash,shadowrocket,box_for_magisk,ruleset}/*"].each do |file|
   check(!File.basename(file).match?(/pokemon/i), file)
   check(!File.read(file).match?(/pokemon|niantic|pokedex|ptcgp|app-41283|cdn-dena|DOMAIN-KEYWORD,(?:googleapis|g-tun)/i), file)
@@ -77,11 +79,13 @@ end
    gamelift.ap-northeast-1.amazonaws.com disney.execute-api.us-east-1.amazonaws.com].each do |host|
   check(amazon_match(amazon, host), "Missing Amazon service #{host}")
 end
-versions = %w[shadowrocket/rule.conf shadowrocket/local_rule.conf].map do |file|
-  File.open(file, &:readline)[/\A# Version: (\d{4}\.\d{2}\.\d{2}\.\d+) /, 1]
-end
-check(versions.first && versions.uniq.one?, "Shadowrocket version mismatch")
-%w[shadowrocket/rule.conf shadowrocket/local_rule.conf stash/config.yaml stash/rule.ini].each do |file|
+version = File.read("shadowrocket/version.txt").strip
+check(version.match?(/\A\d{4}\.\d{2}\.\d{2}\.\d+\z/), "Bad release number")
+check(File.open("shadowrocket/rule.conf", &:readline).start_with?("# Version: #{version} |"), "Version header")
+marker = "📌 配置版本 #{version} = select,DIRECT,hidden=0"
+check(profile[profile.index("[Proxy Group]")+1] == marker, "First visible group must show version")
+check(profile.grep(/配置版本/) == [marker], "Version group must be unique and unused")
+%w[shadowrocket/rule.conf stash/config.yaml stash/rule.ini].each do |file|
   %w[Amazon AWSDirect].each do |name|
     check(File.read(file).include?("orange23qi/Clash/refs/heads/main/ruleset/#{name}.list"), file)
   end
